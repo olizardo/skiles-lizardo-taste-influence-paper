@@ -4,7 +4,11 @@
       "*": "allow"
     },
     "edit": {
-      "*.bib": "allow"
+      "*.bib": "allow",
+      "*.tex": "allow",
+      "*.md": "allow",
+      "*.txt": "allow",
+      "*/.gitignore": "allow"
     },
     "bash": {
       "git add *": "allow",
@@ -13,7 +17,29 @@
       "cd *": "allow",
       "cat *": "allow",
       "git log *": "allow",
-      "head *": "allow"
+      "head *": "allow",
+      "cp *": "allow",
+      "git status *": "allow",
+      "git branch *": "allow",
+      "unzip *": "allow",
+      "pdftotext *": "allow",
+      "python3 *": "allow",
+      "latexmk *": "allow",
+      "sed *": "allow",
+      "S=/home/omarlizardo/.posit/assistant/skills/pangram-editing/scripts *": "allow",
+      "jq *": "allow",
+      "ls *": "allow",
+      "grep *": "allow",
+      "Rscript *": "allow"
+    },
+    "skill": {
+      "latex-manuscripts": "allow",
+      "omar-writing-style": "allow",
+      "pangram-editing": "allow",
+      "datacheck": "allow"
+    },
+    "external_directory": {
+      "/tmp/pa-1000/033e892a-399e-4a98-9191-1f6d00d68a13/*": "allow"
     }
   }
 }

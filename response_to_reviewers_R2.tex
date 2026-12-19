@@ -1,0 +1,187 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=bf, labelfont=bf]{caption}
+\usepackage[protrusion=true, expansion=false]{microtype}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{natbib}
+
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{forestgreen}{rgb}{0.13, 0.54, 0.13}
+\definecolor{charcoal}{rgb}{0.2, 0.2, 0.2}
+\definecolor{revgray}{rgb}{0.96, 0.96, 0.98}
+\definecolor{revborder}{rgb}{0.75, 0.78, 0.85}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+    citecolor=darkblue
+}
+
+\newtcolorbox{reviewercomment}[1][]{
+    enhanced,
+    breakable,
+    colback=revgray,
+    colframe=revborder,
+    coltitle=black,
+    arc=2mm,
+    boxrule=0.8pt,
+    left=12pt,
+    right=12pt,
+    top=9pt,
+    bottom=9pt,
+    fontupper=\itshape,
+    before skip=10pt,
+    after skip=10pt,
+    #1
+}
+
+\setlist[itemize]{leftmargin=1.5em, itemsep=3pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=3pt, topsep=4pt}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+{\LARGE \textbf{Response to Reviewers and Editor (Revision 2)}}\\[6pt]
+\textbf{Manuscript Number:} POETICS-D-26-00490R1\\
+\textbf{Title:} Stay, React, or Conform? Examining Social Influence Effects on Aesthetic Judgments\\
+\textbf{Authors:} Omar Lizardo and Sara Skiles\\
+\textbf{Date:} \today
+
+\vspace{10pt}
+\hrule
+\vspace{15pt}
+
+\section*{Overview and Letter to the Editor}
+
+Dear Dr.~Wohl,
+
+Thank you for the opportunity to submit a second revision of our manuscript, \textit{``Stay, React, or Conform? Examining Social Influence Effects on Aesthetic Judgments''} (POETICS-D-26-00490), for consideration as a research note in \textit{Poetics}. We appreciate the constructive feedback provided by both reviewers across these rounds of review.
+
+Reviewer~1 noted that they were ``very satisfied seeing that the authors took the comments into account'' and ``confident that this is a more robust paper.'' Reviewer~2 observed that while the Difference-in-Differences (DiD) framework and methodological expansions in Revision~1 strengthened the empirical foundation of the paper, the manuscript had grown beyond the standard scope of a research note. In particular, Reviewer~2 noted that the status-inconsistency and multinomial behavioral modeling had introduced complex analytical machinery that detracted from the core empirical message, counseling that ``this is not a `more is more' situation. It's a `less is more' situation. The structure of the research note would work much better with a focus on: (1) experimental data letting us see whether and in what ways others' tastes are influential; (2) dislikes being more influential than likes; (3) the highly-educated being the most sensitive to dislikes; (4) the highly-educated being most sensitive to low-status tastes (distancing); and (5) low-status people not being concerned with emulating high-status people.''
+
+We agree with this assessment. In this revision, we have streamlined the manuscript into a focused, empirically grounded research note format.
+
+Most importantly, we have removed the status-inconsistency and multinomial choice modeling. We excised Section~3.3, Hypothesis~6, Figure~5 (the multinomial choice AME plots), and the accompanying discussions of status crystallization. All corresponding text, hypotheses, tables, and sensitivity appendices have been removed.
+
+In its place, the paper is organized around three empirical takeaways. First, baseline mere exposure drift (Hypothesis~1) shows that in the absence of social cues, repeated viewing generates an autonomous, intrinsic appreciation boost ($\beta_1 = +0.157, p < 0.01$). Second, valence asymmetry and negativity bias (Hypotheses~2a and 2b) show that while positive consensus provides no increment over baseline exposure ($\delta_{\text{Like}} = +0.045, p = 0.57$), negative consensus acts as a veto that overrides positive drift ($\delta_{\text{Dislike}} = -0.232, p = 0.004$). Third, status-differentiated influence and elite reactive defense (Hypotheses~3, 4, and 5) show that lower-status respondents remain indifferent to elite endorsements (rejecting cultural goodwill, H4), while postgraduate respondents exhibit evaluative abandonment when working-class peers endorse an artwork ($\text{DiD} = -0.539, p < 0.001$, Cohen's $d = 0.36$; supporting status-based distancing, H5).
+
+To support this structure, we conducted a narrative seam repair and methodological alignment pass across the entire manuscript. Transitions between the Introduction, Section~2 Methods, Section~3.2, and Section~4 Discussion now flow directly without dangling references to behavioral categories, multinomial regressions, or subjective social class quadrants. Section~2 motivates objective educational attainment as the primary status dimension matching ego to alter, and Inverse Probability Weighting (IPW) is introduced to ensure conditional exchangeability across the four educational tiers.
+
+Finally, we address Reviewer~2's reflections regarding respondent reactivity and subjective similarity probes, explaining the structural safeguards in the survey protocol and noting the empirical distribution of stability across experimental conditions.
+
+Below, we provide point-by-point responses to Reviewer~1 and Reviewer~2.
+
+\vspace{15pt}
+
+\section*{Response to Reviewer 1}
+
+\begin{reviewercomment}
+I am very satisfied seeing that the authors took the comments into account. I acknowledge that they were challenging and required major work. Now, I am confident that this is a more robust paper.
+\end{reviewercomment}
+
+\textbf{Response:}
+We thank Reviewer~1 for their positive assessment of Revision~1. The reviewer's original recommendations---particularly adopting the repeated-measures Difference-in-Differences framework, benchmarking treatment shifts against a no-information control condition to isolate counterfactual exposure drift, articulating the logic of Inverse Probability Weighting (IPW), and providing formal Minimum Detectable Effect (MDE) power diagnostics---strengthened the empirical rigor of this study.
+
+In the current revision, we have preserved these core methodological enhancements while streamlining the substantive narrative into a focused research note, as recommended by Reviewer~2 and the Editor.
+
+\vspace{20pt}
+
+\section*{Response to Reviewer 2}
+
+\subsection*{1. Manuscript Scope, Length, and Streamlining to a Research Note}
+
+\begin{reviewercomment}
+This is essentially a new paper. The introduction of the difference-in-differences analysis has addressed a serious issue identified by Reviewer 1. However, it has ended up changing some of the findings reported in the first draft. For example, there is no longer a significant positive effect of others' likes in the pooled analysis. Also, the valence asymmetry has reversed direction, and now dislikes are (conditionally) more influential than likes. With new findings, the paper has new conclusions and contributions. It will not escape anyone's noticing, also, that this research note is now much longer, and far longer than a typical research note.
+
+...I would actually suggest that the status-inconsistency analysis be removed from the paper. The structure of the research note would work much better with a focus on 1) experimental data lets us see whether and in what ways others' tastes are influential; 2) it appears that dislikes are more influential than likes (I'm not sure anyone has been able to show this before!); 3) the highly-educated are the most sensitive to dislikes; 4) the highly-educated are most sensitive to low-status tastes (distancing); and 5) low-status people are not concerned with emulating high-status people. And as a research note, none of this has to be explained or interpreted for its sociological significance.
+
+In my opinion, moving back to the hook that I first suggested of providing empirical results based on experimental data as opposed to the observational data the field is built on is enough for a research note. The difference-in-differences analysis is obviously essential and has improved the paper substantially. The results are much more convincing now. But this paper has evolved outside the bounds of a research note.
+
+...This is not a ``more is more'' situation. It's a ``less is more'' situation. The current draft does not work as a research note.
+\end{reviewercomment}
+
+\textbf{Location in Revised Manuscript:} Throughout the revised manuscript, especially Sections~1.3, 1.4, 2.4, 3, and 4.
+
+\textbf{Response:}
+We agree with Reviewer~2's assessment. In responding to theoretical and empirical inquiries in the previous round, the manuscript expanded beyond the concise architecture of a research note. Attempting to balance an elaborate theoretical treatment of status crystallization alongside the causal Difference-in-Differences analysis diluted the central empirical contributions of the experiment.
+
+We have adopted the reviewer's ``less is more'' recommendation and restructured the manuscript:
+
+First, we have removed the status-inconsistency and multinomial behavioral modeling. This includes the excision of Section~3.3, Hypothesis~6, Figure~5 (multinomial AME plots), the former discussion paragraphs on status crystallization, and the auxiliary behavioral sensitivity appendices.
+
+Second, the manuscript is now structured around the empirical findings highlighted by the reviewer, organized into three clear sections:
+\begin{itemize}
+    \item \textit{Causal Identification and Baseline Exposure Drift (Section~3.1, Hypothesis~1):} Using experimental data and repeated-measures DiD to benchmark against observational assumptions, establishing that viewing an artwork twice generates an autonomous, intrinsic appreciation gain ($\beta_1 = +0.157, p < 0.01$).
+    \item \textit{Valence Asymmetry / Negativity Bias (Section~3.1, Hypotheses~2a and 2b):} Showing that negative consensus acts as a veto that halts baseline exposure drift ($\delta_{\text{Dislike}} = -0.232, p = 0.004$), whereas positive consensus provides no statistically detectable boost over familiarization ($\delta_{\text{Like}} = +0.045, p = 0.57$).
+    \item \textit{Status-Differentiated Influence and Distinction as Reactive Defense (Section~3.2, Hypotheses~3--5):} Disaggregating respondents across four educational tiers to show that: (a) lower-status respondents display no aspirational deference to elite tastes (rejecting cultural goodwill, H4); (b) respondents across strata fail to exhibit same-status positive alignment (rejecting H3); and (c) the highly educated, particularly postgraduates, engage in symbolic boundary policing, lowering appreciation when informed that working-class peers liked the artwork ($\text{DiD} = -0.539, p < 0.001$, Cohen's $d = 0.36$; supporting status-based distancing, H5).
+\end{itemize}
+
+Third, in the Introduction and Discussion, we have streamlined the prose, framing the paper as an empirical research note that provides experimental benchmarks for questions that cultural sociology has historically addressed primarily through observational data.
+
+\vspace{20pt}
+
+\subsection*{2. Status-Inconsistency Analysis and Interpretive Complexity}
+
+\begin{reviewercomment}
+I acknowledge that in my original review, I asked the authors to do more to formally test whether status inconsistency moderates the experimental conditions. The authors have introduced a hypothesis and done the testing, and they have also introduced a lot of material to help make sense of the relationship between status inconsistency and taste. But the results are not straightforward. The analysis does not establish whether receiving information about others' tastes increases the propensity to change more among status-inconsistent respondents than among status-consistent respondents, relative to each group's propensity to change in the absence of information. Status-inconsistent individuals are just more likely to change their evaluations in general. The authors could explicitly test the interaction between status consistency and experimental condition, compared to the control group. But I'm not even sure this is worth their time! This is a research note, and it's too long anyway, and they have other findings they could focus on where the findings are a little more straightforward.
+\end{reviewercomment}
+
+\textbf{Location in Revised Manuscript:} Excised from Sections~1.4, 2.4, 2.5, 3.3, and 4.
+
+\textbf{Response:}
+Reviewer~2 is correct that because the discrete multinomial models captured general evaluative fluidity rather than an experimental treatment-by-status interaction net of control-group baseline switching, the findings introduced conceptual complexity without delivering the causal clarity expected of an experimental research note.
+
+Rather than complicating the analysis further with higher-order interactions across small observational subgroups, we have eliminated the status-inconsistency framework from the paper.
+
+In doing so, we have also updated Section~2 (Data and Methods):
+\begin{itemize}
+    \item In Section~2.4 (\textit{Variables and Inverse Probability Weighting}), we removed the definitions of discrete behavioral outcomes (\textit{Stay}, \textit{Conform}, \textit{React}) and the subjective social class typology, motivating objective educational attainment as the primary structural axis of cultural capital and aesthetic distinction.
+    \item Also within Section~2.4, we streamlined the IPW explanation and covariate balance reporting (Figure~2) to focus directly on balancing pre-treatment exogenous background covariates across the four educational groups for the Difference-in-Differences models in Section~3.2.
+    \item In Section~3.1 and Section~4, all narrative transitions have been revised to eliminate dangling cross-references, ensuring the text moves directly from generalized influence into the educational cultural capital models and their theoretical implications.
+\end{itemize}
+
+\vspace{20pt}
+
+\subsection*{3. Respondent Reactivity and Subjective Similarity Probes}
+
+\begin{reviewercomment}
+The new draft does provide more information about the survey, and this new information does not allay my worries about respondent reactivity. Immediately after receiving information about who liked or disliked the painting, respondents were explicitly asked how similar they considered themselves to the group whose taste had just been described. This raises the possibility that respondents might have expressed a taste consistent with the group they want to see themselves as belonging to, and/or want others to see them as belonging to. I'm not going to go so far as to say that this is a reason not to publish these results as a research note. But I'm still worried about this feature of the survey and the reaction it will provoke in readers.
+\end{reviewercomment}
+
+\textbf{Location in Revised Manuscript:} Section~2.3 (\textit{Experimental Checks}), pages 8--9; Section~4.2 (\textit{Limitations and Suggestions for Future Work}), pages 19--20.
+
+\textbf{Response:}
+We agree that the subjective similarity probe warrants careful methodological discussion so that readers can evaluate its implications.
+
+In Section~2.3 (\textit{Experimental Checks}) and Section~4.2 (\textit{Limitations}), we have clarified four structural and empirical factors that mitigate demand compliance and delineate how the similarity probe functioned within the experimental flow:
+
+First, \textit{cognitive separation and temporal buffering}: The subjective similarity probe was administered on Survey Page~5 (immediately after the feedback vignette), after which respondents completed a 15-to-20 minute cognitive buffer consisting of detailed demographic modules, occupational coding, and a 20-genre musical taste battery. Respondents were only re-shown the painting on Survey Page~16, at the very conclusion of the survey. When asked for their ``final impression,'' respondents were given no reminder of either their Trial~1 score or the alter feedback vignette, and received no instructional prompt linking their rating to their prior similarity response.
+
+Second, \textit{naturalistic observational framing}: The feedback screen was presented naturalistically as an aggregate, descriptive finding from earlier survey participants (\textit{``Our survey so far indicates that the group of people most likely to say that they [LIKE / DISLIKE] the painting you saw have completed\dots''}), accompanied by attribution probes asking which factor (education/occupation or opinion) influenced their perception. This framing anchored the probe as an investigation of social perception rather than a normative test of whether the respondent agreed with or felt pressured to emulate the group.
+
+Third, \textit{empirical rejection of demand compliance}: If the similarity probe had primed respondents to conform to groups they wished to identify with, we would expect widespread upward conformity across conditions. However, the empirical data show the opposite:
+\begin{itemize}
+    \item Across all conditions, approximately 74\% of respondents showed complete evaluative stability between trials, maintaining their identical rating despite the intervening feedback.
+    \item Lower-educated respondents showed zero alignment with elite cultural or economic specialists ($\text{DiD} = +0.040, p = 0.72$ for likes; $\text{DiD} = -0.109, p = 0.33$ for dislikes), indicating that the presence of high-status alters did not induce aspirational compliance.
+    \item Most clearly, high-status postgraduates did not align with high-status likes ($\text{DiD} = -0.248, p = 0.04$), but instead exhibited active downward divergence when exposed to lower-status likes ($\text{DiD} = -0.539, p < 0.001$).
+\end{itemize}
+
+Fourth, we explicitly acknowledge in Section~4.2 that in survey experiments involving social feedback, post-vignette perceptual probes could conceivably activate situational identity salience. We note this as a valuable methodological consideration for future designs, which can experimentally vary the placement or presence of identity-priming probes to test whether explicit social comparison moderates the velocity of aesthetic boundary policing.
+
+\section*{Conclusion}
+
+We thank the Editor and both Reviewers for their constructive guidance. By focusing on our core empirical findings, the revised manuscript now delivers a streamlined, robust, and transparent research note that establishes an empirical baseline for the causal study of social influence in cultural sociology.
+
+\end{document}

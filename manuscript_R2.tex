@@ -1,0 +1,605 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{aiflagred}{RGB}{192,0,0}
+\newcommand{\aiflag}[1]{\textcolor{aiflagred}{#1}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+    citecolor=darkblue
+}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[font=bf]{caption}
+\usepackage{geometry}
+\usepackage{natbib}
+\usepackage{tabularx}
+\usepackage[protrusion=true, expansion=false]{microtype}
+\geometry{margin=1in}
+
+\title{Stay, React, or Conform? Examining Social Influence Effects on Aesthetic Judgments}
+\author{Omar Lizardo \& Sara Skiles\thanks{\textbf{Funding:} Data collection was funded by an NSF Doctoral Dissertation Improvement Grant (Award SES-1203426) and the University of Notre Dame Institute for Scholarship in Liberal Arts.}}
+\date{Revised Manuscript --- \today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Do others' aesthetic judgments causally alter our own, and how does this influence depend on the social distance between self and other? While cultural sociologists have long debated whether taste reflects emulation, distinction, or inertia, empirical research has relied almost exclusively on observational strategies. We address this question using a national survey experiment ($N = 1,981$, adults aged $\ge 25$) with a repeated-measures Difference-in-Differences design and inverse probability weighting. Manipulating exposure to aggregate evaluations of others (likes vs.\ dislikes) and others' educational credentials across repeated trials, we find strong evidence of \textit{valence asymmetry}: while re-evaluating artwork produces an intrinsic positive exposure drift in the absence of cues, negative social consensus acts as a veto that halts this appreciation entirely. In contrast, positive endorsements yield no increment beyond baseline exposure. Across educational strata, we find no evidence of upward cultural goodwill or same-status alignment; instead, status boundaries operate through reactive distancing, with postgraduate respondents abandoning appreciation when working-class others endorse an artwork. Cultural influence thus operates through asymmetric negative influence and status-based boundary policing.
+\end{abstract}
+
+\newpage
+\section{Introduction}
+
+\subsection{Personal Tastes versus Others' Tastes}
+
+In the sociology of taste, cultural orientations and practices have long been argued to be a function of individuals' socially induced motivation to differentiate themselves from others \citep{simmel1957, dimaggio1987, lizardo2016cultural-aaa, pomiès2018retracing-dd8}. In the classic statement, \citet{bourdieu1984} suggests that differences in taste evoke a visceral reaction of affinity or disaffinity, and that in following their embodied \textit{habitus} and choosing to engage with or avoid certain cultural objects, individuals simultaneously perform symbolic boundary work and status distinction, because the objects they choose and reject are, in turn, chosen or rejected by others. Accordingly, expressing \textit{dis}tastes in particular serves to communicate social distance from others who choose the objects we reject \citep{bryson1996, lamont2002, lizardo2016cultural-aaa}. Similarly, when individuals discover an unexpected \textit{similarity} between their taste and that of members of an outgroup they wish to distance themselves from, they should abandon, revise, or qualify those tastes to maintain social boundaries \citep{berger2008, simmel1957}.
+
+Post-Bourdieusian perspectives, however, argue that other people's tastes need not be solely a source of distinction and separation; they can also build solidarity and reveal shared perspectives, especially among people considered similar in some socially relevant way \citep{pomiès2018retracing-dd8}. Via this process, expressing shared likes and dislikes can signal affiliation with others and serve as a mechanism for creating bounded groups and interactional communities \citep{dimaggio1987, benzecry2014high-9bf, lizardo2006, vanzella2022tastes, wohl2015community-2d2}. Accordingly, contexts in which individuals find an unexpected \textit{similarity} in tastes with others whom they consider status peers can lead them to reinforce those tastes. 
+
+In both ideal-typical stories, information about others' tastes can shape our own cultural choices and judgments of taste, directly or indirectly. In the first story, tastes serve as a source of distinction and separation, while in the second, they encourage affiliation and solidarity. In both cases, knowing others' tastes is presumed to \textit{causally} affect our own tastes, either enhancing them or shifting them in a different direction. Yet, despite the centrality of this assumption to sociological theories of taste, there is surprisingly little empirical evidence that others' tastes causally influence our own \citep[but see][]{salganik2006experimental-88d}. In this paper, we address this gap by experimentally testing for the causal effect (if any) of information about others' tastes on people's aesthetic evaluations of a particular cultural object.
+
+Accordingly, we ask: \textit{How does access to others' evaluations influence our own aesthetic evaluations of a cultural object?}
+
+\subsection{How Do Others' Tastes Influence Our Own?}
+
+\subsubsection{The Generalized Influence Mechanism}
+
+The simplest answer to the question we posed is to see the production of aesthetic judgments as a special case of producing a judgment under uncertainty \citep{kahneman2011thinking-137}. This means that information about other people's judgments becomes a key cog in a \textit{generalized influence mechanism} in which some aggregation of others' tastes serves as a guidepost for forming our own evaluation, moving it closer to the perceived consensus \citep{salganik2006experimental-88d, childress2012cultural-0cc}. 
+
+In this sense, the basic idea behind generalized influence is simple: in any context where there is uncertainty about how to evaluate a cultural object, access to information about how others have evaluated it provides a heuristic for resolving that uncertainty, such that going along with the crowd is not necessarily a sub-optimal strategy \citep{strang2001search-10a, mark2003culture-ed5}. Under this view, individuals should adjust their evaluations in a direction consistent with others' evaluations. For instance, discovering that a cultural object is broadly endorsed by others (regardless of those others' characteristics) often increases its appeal, while discovering it is disliked decreases its appeal \citep{salganik2006experimental-88d}. 
+
+Now, whether positive and negative signals (e.g., in our case likes and dislikes on the part of others) are \textit{equally} potent as sources of influence---the question of \textit{valence symmetry}---remains an unanswered question in prior research in the sociology of taste, although an influential line of work in psychology suggests that people are more sensitive to,  pay more attention to, and are more likely to be behaviorally affected by negative compared to positive information---the so-called negativity bias \citep{rozin2001negativity-01e, baumeister2001bad-19b}. The research we report later bears directly on the valence asymmetry question.
+
+\subsubsection{Beyond Anonymous Others}
+
+Despite considerations from work under the rubric of generalized influence, the presumed causal effect of others on our own tastes is rarely so monolithic; the \textit{status} of those ``others" matters. Exposure to a high-status group's preferences might induce \textit{conformity} (alignment), whereas exposure to a low-status group's likes and dislikes might induce \textit{reactance} (distancing). This approach is consistent with traditional models in the sociology of culture and consumption, which use a balance-like logic \citep{heider1946attitudes-ff3}---e.g., if a group you want to distance yourself from likes something, then you dislike it---to predict how information about other people's choices (either explicit or implied) affects judgments of taste \citep{okada2017structure}. 
+
+These models thus suggest that access to positive evaluations from others leads to more positive subjective evaluations for a given cultural object when those others are high status, but not when they are low status. In the same way, access to other people’s negative evaluations will lead to more negative evaluations when those others are of high status, but not when they are low status \citep{lizardo2016cultural-aaa}. Here influence operates as either conformity or alignment to the perceived tastes (positive or negative) of others when the presumed others are high-status---the phenomenon \citep{bourdieu1984} dubbed ``cultural goodwill"---or as rejection of or disalignment from the same judgments of taste when others are low-status, a type of ``symbolic boundary drawing" \citep{bryson1996}.  
+
+\subsubsection{Connecting Aesthetic Judgment to Social Position}
+
+The ``strict Bourdieusian'' \citeyearpar {bourdieu1984} version of this model adds the complicating factor of the focal person's own position in the social space interacting with the status of others \citep{lizardo2016cultural-aaa}. This approach suggests that goodwill and conformity to the opinions of presumed high-status others should be more prevalent among lower-status respondents, while resistance and distancing from the judgments of presumed low-status others should be more prevalent among higher-status persons \citep{lizardo2016cultural-aaa}. 
+
+While the strict Bourdieusian model predicts either goodwill (conformity on the part of lower-status persons to the judgments of high-status others), or asymmetric distancing (disalignment on the part of high-status people to the judgment of low-status others), another possible pattern of results is that of generalized \textit{reactance} to others of different status than self. In this symbolic ``war of all against all'' world, low-status persons shift their judgments of taste in the opposite direction of the judgments of higher-status others, while higher-status people do the same sort of symbolic distancing when exposed to the judgments of lower-status others \citep{tampubolon2008revisiting}. 
+
+The final logical possibility, intimated at by solidarity-based models \citep{dimaggio1987, wohl2015community-2d2}, is universal alignment with the judgments of taste of same-status others. In this scenario, people's judgments of taste are swayed---in a negative or positive direction---by similar valence judgments of taste coming from others of similar status. This implies that our judgments will become more negative when we learn that same-status others think lowly of the cultural object and more positive when we find that they embrace it. 
+
+\subsection{The Present Research}
+
+In what follows, we put these considerations to the test by experimentally examining how exposure to the aesthetic judgments of others shifts individuals' aesthetic evaluations of a cultural object, and how these responses vary by the social status of both self and other.
+
+To that end, we designed a survey-experimental study in which participants were asked to report their feelings about a painting---Whistler's \textit{Nocturne}; see Figure~\ref{fig:stimulus}---on a scale ranging from ``dislike it very much'' to ``like it very much.'' After we obtained this evaluation, we told a subset of participants that a group of prior survey respondents had either liked or disliked the painting, describing the group either only in terms of its opinion or also in terms of its members' educational credentials and occupations, which ranged from doctoral cultural specialists and business-trained financial professionals to high-school-educated food service workers. Participants then completed an intervening block of survey modules, were shown the same painting one last time, then asked to provide their final take using the same evaluative categories as at the beginning (a no-information control group received no feedback and was asked to rate the painting twice). The key outcome of the study is how respondents' second judgment departs from their first, benchmarked against the natural drift observed in a no-information control group.
+
+\subsection{Hypotheses}
+\subsubsection{Mere Exposure and Positive Drift}
+For participants in the Control Condition who are simply asked to rate the painting twice without being exposed to the opinions of others, repeated exposure to a cultural object across trials is expected to produce an upward drift in evaluation even in the absence of external social information, a phenomenon in psychology known as the \textit{mere exposure effect} \citep{zajonc1968attitudinal, reber1998effects-efe}.\footnote{For an application of the mere exposure effect to historical dynamics in the aesthetic evaluation of art see \citet{cutting2003gustave}.} 
+
+Accordingly, our baseline hypothesis is that we should observe \textit{positive drift} in the Control Condition for participants who do change their evaluation, with participants asked to judge the same cultural object twice being more likely to produce a more positive judgment (on average) on the second judgment. 
+
+\begin{itemize}
+    \item \textbf{Hypothesis 1 (Mere Exposure Effect):} \textit{Participants asked to judge the painting twice, without being exposed to the opinions, will be more likely to give a more positive judgment on the second trial.}
+\end{itemize}
+
+Thus, if the mere exposure mechanism is at work, the Control Condition should show a positive drift in evaluation across trials, which we can use as a baseline against which to compare the treatment conditions in which participants are exposed to the opinions. 
+
+\subsubsection{Social Influence and Generalized Alignment}
+
+Generalized positive or negative influence processes should operate in tandem with mere exposure, either enhancing it (in the positive generalized influence condition) or suppressing it (in the negative generalized influence condition). In other words, we expect exposure to positive evaluations from others to enhance the positive drift in evaluation across trials, whereas exposure to negative evaluations from others will suppress it.
+
+\begin{itemize}
+    \item \textbf{Hypothesis 2a (Positive Evaluations):} \textit{Endorsements (liking) from generalized others should exert an overall positive influence on the respondent's second evaluation, facilitating baseline drift.}
+    \item \textbf{Hypothesis 2b (Negative Evaluations):} \textit{Disapproval (disliking) from generalized others should exert an overall negative influence on the respondent's second evaluation, blocking the mere exposure effect.}
+\end{itemize}
+
+\subsubsection{Social Influence and Status Specific Alignment}
+
+Regarding hypotheses on the interaction between a person's own status and the perceived status of others who either like or dislike the painting, we can consider three possibilities:
+
+\begin{itemize}
+\item \textbf{Hypothesis 3 (Same-Status Alignment):} \textit{Individuals will align their evaluations with those of same-status others, shifting toward their others' likes and dislikes.}
+\item \textbf{Hypothesis 4 (Cultural Goodwill):} \textit{Lower-status individuals will align their evaluations with those of higher-status individuals, adopting their likes and deferring to their dislikes.}
+\item \textbf{Hypothesis 5 (Status-Based Distancing):} \textit{Individuals will distance their evaluations from status outgroups, shifting in the opposite direction of outgroup likes and dislikes.}
+\end{itemize}
+
+Of course it bears saying that some of these hypotheses do not imply mutual exclusivity. Individuals could certainly engage in both same-group taste alignment and outgroup taste distancing. Similarly, low-status individuals could engage in goodwill behaviors (aligning their tastes with those of their presumed status superiors) while also engaging in ingroup solidarity (aligning their tastes with those of others). In the real world, these causal effects are entangled in complex, sometimes self-canceling or self-enhancing, causal interplay; the advantage of the experimental approach is that it lets us separate them more cleanly.
+
+\section{Data and Methods}
+\label{sec:methods}
+
+\subsection{Sample Recruitment and Survey Administration}
+We collected data for this study between February 28 and March 6, 2012, via an online experimental survey administered by Survey Sampling International (SSI), a leading research firm specializing in online panel recruitment and survey sampling at the time. A total of 3,782 panel members accessed the survey instrument. Of these, 97 were excluded due to lack of informed consent ($N = 85$) or age under 18 ($N = 12$), 1,394 were screened out because demographic quota targets had already been met, and 16 dropped out during early screens, resulting in an analytic sample of $N = 2,275$ completed responses (with $N = 2,253$ providing complete initial and post-treatment evaluations). Participants received monetary compensation (\$3.92) via SSI.
+
+We restrict our analysis to the portion of the sample composed of adults aged 25 or older (N=1,981) to ensure that differences in educational attainment point to realized cultural capital, since respondents between the ages of 18 and 24 may still be in the process of acquiring higher educational credentials.\footnote{Models estimated in the full sample (N=2,253) tell a larger similar story (Appendix \ref{sec:appendix_full_sample}).} To make sure that the experimental cells corresponding to high-status respondents had a sufficient number of respondents we oversampled college graduates (43.3\% in our primary sample compared to 28\% nationally in 2012), and used dynamic census quota matching on gender, age, race, and region to produce a diverse, quasi-representative national sample.
+
+Respondents were randomly assigned to the control and the various treatment conditions using the Qualtrics survey engine, thus ensuring that the experimental groups were balanced across all relevant socio-demographic characteristics (Table \ref{tbl:descriptives}). Compared to the conventional undergraduate samples that populate much experimental research, our quasi-representative sample has the advantage of offering greater levels of ecological validity. That said, we interpret standard errors and associated confidence intervals as reflecting model-based uncertainty and not sample to population inference.\footnote{Appendix \ref{sec:appendix_power_mde} details the study's Minimum Detectable Effect analysis summarizing the expected statistical precision and effect-size detection boundaries.}
+
+\begin{table}[ht!]
+\centering
+\small
+\caption{Demographic Characteristics of Survey Sample (Age $\ge 25$) Compared to U.S. Population Benchmarks}
+\label{tbl:descriptives}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Demographic Variable & Sample $N$ & Sample \% & U.S. Pop \% & Treatment & Control & Taste Only \\
+\midrule
+\textbf{Gender} & & & & & & \\
+\quad Women & 1,036 & 52.3\% & 51.5\% & 51.9\% & 52.9\% & 54.0\% \\
+\quad Men & 945 & 47.7\% & 48.5\% & 48.1\% & 47.1\% & 46.0\% \\
+\addlinespace[3pt]
+\textbf{Race / Ethnicity} & & & & & & \\
+\quad White & 1,284 & 64.8\% & 65.1\% & 65.0\% & 64.3\% & 64.3\% \\
+\quad Hispanic / Latino & 306 & 15.4\% & 15.8\% & 15.7\% & 14.6\% & 14.3\% \\
+\quad Black / African American & 250 & 12.6\% & 12.3\% & 12.5\% & 13.4\% & 13.0\% \\
+\quad Asian / Pacific Islander & 90 & 4.5\% & 4.5\% & 4.3\% & 5.7\% & 5.0\% \\
+\quad Other / Multiracial & 51 & 2.6\% & 2.3\% & 2.5\% & 1.9\% & 3.3\% \\
+\addlinespace[3pt]
+\textbf{Age Group} & & & & & & \\
+\quad 25--34 & 407 & 20.5\% & 17.5\% & 20.7\% & 19.1\% & 20.7\% \\
+\quad 35--44 & 400 & 20.2\% & 17.5\% & 20.4\% & 15.3\% & 21.7\% \\
+\quad 45--54 & 437 & 22.1\% & 19.2\% & 22.0\% & 23.6\% & 21.3\% \\
+\quad 55--64 & 366 & 18.5\% & 15.6\% & 18.7\% & 17.2\% & 18.0\% \\
+\quad 65+ & 371 & 18.7\% & 17.2\% & 18.2\% & 24.8\% & 18.3\% \\
+\addlinespace[3pt]
+\textbf{Geographic Region} & & & & & & \\
+\quad Northeast & 371 & 18.7\% & 17.9\% & 19.0\% & 17.8\% & 17.7\% \\
+\quad South & 689 & 34.8\% & 37.2\% & 35.6\% & 37.6\% & 29.3\% \\
+\quad Midwest & 445 & 22.5\% & 21.6\% & 21.5\% & 26.1\% & 25.7\% \\
+\quad West & 476 & 24.0\% & 23.3\% & 24.0\% & 18.5\% & 27.3\% \\
+\addlinespace[3pt]
+\textbf{Education (Oversampled)} & & & & & & \\
+\quad Less than High School & 66 & 3.3\% & 13.3\% & 3.6\% & 1.9\% & 2.7\% \\
+\quad High School Diploma & 402 & 20.3\% & 30.4\% & 19.8\% & 22.3\% & 22.0\% \\
+\quad Some College / AA & 655 & 33.1\% & 28.5\% & 34.1\% & 30.6\% & 29.3\% \\
+\quad Bachelor's Degree & 577 & 29.1\% & 18.1\% & 28.6\% & 29.9\% & 31.3\% \\
+\quad Graduate / Professional & 281 & 14.2\% & 9.6\% & 14.0\% & 15.3\% & 14.7\% \\
+\midrule
+\textbf{Total $N$} & \textbf{1,981} & \textbf{100.0\%} & & \textbf{1,524} & \textbf{157} & \textbf{300} \\
+\bottomrule
+\end{tabular*}
+\begin{minipage}{\linewidth}
+\vspace{4pt}
+\footnotesize
+\textit{Note:} The primary analytic sample includes respondents aged 25 or older ($N = 1,981$), giving all participants the opportunity to complete college. U.S. population benchmarks are drawn from the 2010/2012 U.S. Census Bureau Current Population Survey (CPS). The analytic sample oversamples college-educated respondents to populate higher-status occupational cells. Full sample demographics ($N = 2,275$), including the 18--24 subsample, are reported in Appendix Table \ref{tbl:full_sample_descriptives}.
+\end{minipage}
+\end{table}
+
+\subsection{Experimental Design and Stimulus}
+All respondents viewed the same artwork, namely, \textit{Nocturne: Blue and Gold---Old Battersea Bridge} by James McNeill Whistler (1872), shown in Figure \ref{fig:stimulus}. We selected the painting based on an online pilot study ($N=100$) that tested eight artworks; we chose the Whistler painting because it produced the highest initial pre-treatment variance in aesthetic evaluations across all demographic subgroups.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/experimental_stimulus.jpeg}
+    \caption{Experimental Stimulus: \textit{Nocturne: Blue and Gold -- Old Battersea Bridge}, by James McNeill Whistler (1872)}
+    \label{fig:stimulus}
+\end{figure}
+
+The experiment used an incomplete factorial design with within-subject pre- and post-trials. In Trial 1 (pre-treatment baseline), respondents viewed the artwork and reported their first impression of it on a 7-point Likert scale (ranging from 1 = ``I like it very much'' to 7 = ``I dislike it very much'', along with an ``I can't see the image'' screening option; reverse-coded so that 7 = ``like very much'' and 1 = ``dislike very much''). Next, treatment respondents read a brief vignette describing how a group of other people evaluated the artwork, and then completed an intervening survey block of demographic questions and a musical taste battery. Finally, in Trial 2 (post-treatment final impression), respondents were shown the same painting again and asked for their final impression on the same scale, without any reminder of their initial rating. (The complete verbatim wording of all survey screens, prompts, and response scales, transcribed from the original \textit{Qualtrics} protocol, appears in Appendix \ref{sec:appendix_vignettes}.) A note on terminology: We reserve the term \textit{pre-treatment baseline} for the Trial 1 measurement, which is taken before the respondent is provided with any information about presumed ``others.'' In contrast we use the term \emph{Control Condition} to refer to the experimental condition in which respondents see and evaluate the artwork twice but are provided with no information about ``others'' reactions the second time around. Any difference between the second and first evaluation in this control condition is referred to as \textit{exposure drift}, and is expected to be positive according to the mere-exposure hypothesis. 
+
+\subsection{Experimental Checks}
+We designed the instrument to mask the primary objective of measuring change, ensuring that the two evaluations are separated by a time interval of fifteen to twenty minutes. Because the two evaluations are separated by survey modules covering education, occupation, income, and musical taste, repeating an earlier rating requires a respondent to carry that rating across the intervening survey modules.
+
+Immediately following their initial rating, participants assigned to the experimental conditions were presented with a feedback screen that read: \textit{``Our survey so far indicates that the group of people most likely to say that they [LIKE / DISLIKE] the painting you saw have completed\dots''} This prompt provided descriptive feedback about prior participants rather than an evaluative directive. Follow-up items then asked respondents to describe who they imagined these people to be and how similar they felt to them, framing the task as an inquiry into social perception rather than self-monitoring. 
+
+After completing the intervening demographic and musical taste survey modules, study participants were shown the painting for a second time and asked for their ``final impression'' on the same seven-point scale. There was no reminder of their initial score and no indication that consistency or adjustment was expected. To account for any baseline change attributable to evaluating the painting for a second time, we benchmark all shifts in evaluations across the two trials against the no-information Control Condition, who completed identical survey modules as the treatment participants over the same fifteen-to-twenty-minute interval but received no feedback regarding others' opinions between trials. Comparing the treatment conditions against the control group thus helps isolate any possible social influence effect from mere exposure effects. Together, these study design features, including temporal buffering across multiple unrelated survey modules, naturalistic framing of the feedback vignette as descriptive group perception, the absence of anchoring scores in the second Trial, and directing post-vignette probes toward alter attribution rather than self-evaluation help minimize demand effects and the likelihood of respondents having inferred the experimental objective.
+
+The treatment conditions crossed others' evaluation (Like vs.\ Dislike) with others' social status. We classified high-status others into \textit{Cultural Specialists} (holding multiple advanced degrees, including a PhD, and working in higher education) and \textit{Economic Specialists} (holding a bachelor's degree in business and working in financial investment). We collapse the Economic Specialist and Cultural Specialist conditions into a single High-Status condition (\textit{+Status}) for the primary analysis.\footnote{This consolidation is justified on both statistical and substantive grounds. Crossing respondents' own status groups with all nine experimental conditions would expand the design to severely undersized cells, and formal linear hypothesis tests confirm that responses to Economic Specialists and Cultural Specialists are statistically indistinguishable for both positive and negative cues (Appendix \ref{sec:appendix_power_mde}). Collapsing the two conditions effectively doubles the statistical power for high-status cues without obscuring any empirical heterogeneity.} Low-status others had a high school education and worked in food service. In addition, two Taste-Only conditions provided like-or-dislike evaluations from general ``others'' without any status indicators, and a pure Control Condition provided no information about others between trials ($N=157$ in the primary sample; $N=182$ in the full sample).
+
+We examine objective educational attainment as the primary status dimension governing cultural capital and aesthetic distinction to capture respondents' objective social location, because stratifying respondents by their own educational attainment provides direct construct congruence between ego and alter. Our experimental treatment vignettes explicitly differentiate alter status through educational credentials and occupations, specifically doctoral cultural specialists, business baccalaureates, and high school food service workers. We operationalize educational attainment into four groups, including High School or Less ($N = 468$), Two-Year Associate Degree or Some College ($N = 655$), Four-Year Bachelor's Degree ($N = 577$), and Postgraduate or Advanced Degree ($N = 281$). This four-tier specification is the primary analytical framework for testing Hypotheses 3--5 in Section \ref{sec:edu_models} as shown in Figure \ref{fig:did_edu_4tiers} and Appendix Table \ref{tbl:did_edu_4tiers}.
+
+\subsection{Variables and Inverse Probability Weighting}
+We measured aesthetic evaluation on a reversed 1--7 scale, where 1 indicates ``dislike very much'' and 7 indicates ``like very much''. The primary outcome in our Difference-in-Differences models is the repeated evaluation across trials.
+
+Not surprsiginly, respondents holding graduate degrees are systematically older, more likely to have college-educated parents, and differ in racial/ethnic composition compared to respondents with a high school education or less. Because individuals do not have an equal probability of belonging to each educational group, comparisons across educational groups and their interactions with randomized treatments risk confounding the effect of educational status with correlated background characteristics. Experimental designs examining status-contingent influences are a hybrid of observation and experiment, and thus methodologically challenging \citep{cruces2013biases}. Whereas experimental cues, specifically others' evaluation valence and others' status, are randomly assigned in these designs \citep{cruces2013biases}, respondents' own educational attainment is a pre-existing, observational attribute \citep{cruces2013biases}.
+
+To deal with this issues, we use Inverse Probability Weighting (IPW) to balance observed socio-demographic characteristics across educational strata. This approach helps stregthen inference while avoiding overcontrol bias, as we exclude any post-treatment covariates that could themselves be outcomes of education (e.g., family income or current region of residence) from the weighting equation \citep{rosenbaum1983central}. The IPW procedure is a two-step process where we first estimate a propensity model for status group membership (e.g., a multinomial logit model predicting educational status from the given covariate) before weighting observations by the inverse of the estimated propensity score (the predicted probability of being in a given educational status at a given value of the relevant covariate). Accordingly, we estimate generalized multinomial propensity scores for each respondent based on exogenous pre-treatment socio-demographic factors $\mathbf{X}_i$ including age, gender, race/ethnicity, and parental educational capital, defined as $e_s(\mathbf{X}_i) = P(S_i = s \mid \mathbf{X}_i)$. We then weight each observation by $w_i = 1 / e_s(\mathbf{X}_i) = 1 / P(S_i = s \mid \mathbf{X}_i)$ to estimate the Average Treatment Effect across the sample.
+
+Intuitively, IPW creates a synthetic pseudo-population by up-weighting underrepresented demographic profiles within each educational tier and down-weighting overrepresented profiles. This weighting scheme can then be used to break the empirical association between the baseline covariates $\mathbf{X}_i$ and each level of educational attainment. Under the assumption of conditional exchangeability (no unmeasured confounders given $\mathbf{X}_i$) and positivity, IPW thus ensures that respondents at different levels of education are demographically comparable. This means that any observed differences in evaluative behavior as a result of the experimental treatment can be traced to educational status rather than any of the observed confounders correlated with differences in educational attainment. 
+
+Figure \ref{fig:balance} shows the standardized mean differences (SMD) for all baseline covariates across education levels before and after Inverse Probability Weighting (IPW), generated with \texttt{cobalt} \citep{greifer2022cobalt}. As would be expected, before weighting, education groups exhibit large demographic disparities, with raw SMDs ranging from 0.06 to 0.59 across covariates and education-level contrasts. For instance, relative to less-educated respondents, college-educated respondents are older (raw SMD up to 0.33 among respondents aged 80 or older) and are more likely  to have more educated parents (raw SMD = 0.59). We can see that following IPW estimation, the weighted pseudo-population is balanced across all factors, with all but two covariate contrasts falling below the conventional 0.10 SMD threshold, guaranteeing that subsequent model estimates isolate the effect of educational status, net of observed socio-demographic differences across educational strata.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Figure8_CovariateBalance.png}
+    \caption{Covariate Balance Across Observational Status Groups Before and After IPW Weighting (Balancing Age, Gender, Race/Ethnicity, and Parental Education). The dashed lines indicate the standard $\pm 0.10$ threshold for acceptable balance.}
+    \label{fig:balance}
+\end{figure}
+
+\subsection{Difference-in-Differences Analytic Strategy}
+The Difference-in-Differences (DiD) framework isolates information-induced shifts from exposure drift because simple pre-to-post changes within a single condition conflate the effect of others' information with the natural exposure drift that occurs when viewing an artwork a second time. Whereas the DiD strategy compares each treatment condition to the no-information Control Condition, the analysis specifies a linear mixed-effects model with random intercepts of the general form:
+
+\begin{equation}
+\begin{split}
+\text{Taste}_{it} = {} & \beta_0 + \beta_{1} \text{Trial}_{it} + \sum_{k=2}^{K} \beta_{k} \text{Cond}_{ik} + \sum_{k=2}^{K} \delta_{k} (\text{Trial}_{it} \times \text{Cond}_{ik}) + u_i + \epsilon_{it}
+\end{split}
+\label{eq:did_model}
+\end{equation}
+
+Here, $i$ indexes individual respondents ($i = 1, \dots, N$), $t \in \{1, 2\}$ indexes the two measurement trials (Trial 1 pre-treatment baseline vs.\ Trial 2 post-treatment evaluation), $k \in \{1, \dots, K\}$ indexes the experimental conditions, with the no-information Control Condition ($k = 1$) serving as the omitted reference category, $u_i \sim \mathcal{N}(0, \sigma^2_u)$ is the individual-specific random intercept, and $\epsilon_{it} \sim \mathcal{N}(0, \sigma^2_\epsilon)$ is the trial and individual-specific stochastic component.
+
+In the Equation~\ref{eq:did_model} specification, the intercept ($\beta_0$) represents the expected baseline aesthetic evaluation at Trial 1 (pre-treatment) for respondents assigned to the no-information Control Condition: $\beta_0 = E[\text{Taste} \mid \text{Trial} = 1, \text{Control}]$. The Trial main effect ($\beta_{1}$) captures the counterfactual \textit{exposure drift} from Trial 1 to Trial 2 in the absence of external information from others: $\beta_{1} = E[\text{Taste} \mid \text{Trial} = 2, \text{Control}] - E[\text{Taste} \mid \text{Trial} = 1, \text{Control}]$. When repeated viewing induces an intrinsic appreciation of the artwork (the mere exposure effect), $\beta_{1}$ should be positive and statistically significant.
+
+The condition main effects ($\beta_k$) reflect pre-treatment differences between condition $k$ and the Control Condition at Trial 1: $\beta_k = E[\text{Taste} \mid \text{Trial} = 1, \text{Cond} = k] - E[\text{Taste} \mid \text{Trial} = 1, \text{Control}]$. Because respondents were randomly assigned to experimental conditions before viewing the painting, these coefficients assess baseline balance and are expected to be close to zero. The interaction coefficients ($\delta_k$) represent the \textit{causal Difference-in-Differences treatment effects}. Each $\delta_k$ measures whether the change in evaluations from Trial 1 to Trial 2 in treatment condition $k$ differed significantly from the change observed in the no-information Control Condition:
+
+\begin{equation}
+\begin{split}
+\delta_k = {} & \left( E[\text{Taste} \mid \text{Trial} = 2, k] - E[\text{Taste} \mid \text{Trial} = 1, k] \right) \\
+              & - \left( E[\text{Taste} \mid \text{Trial} = 2, \text{Control}] - E[\text{Taste} \mid \text{Trial} = 1, \text{Control}] \right)
+\end{split}
+\end{equation}
+
+Substantively, the $\delta_k$ estimate answers the counterfactual question of whether \textit{exposure to $k^{th}$ piece of information about other people's evaluation of the painting led respondents to change their aesthetic judgments significantly more or less than they would have changed under mere repeated exposure}. A positive estimate ($\delta_k > 0$) indicates that positive or negative feedback from others (either generalized or status marked) increases aesthetic appreciation beyond mere exposure drift, whereas a negative estimate ($\delta_k < 0$) indicates that positive or negative feedback from others suppresses or even reverses the expected positive exposure drift.
+
+Estimating the simple pooled DiD model in Equation~\ref{eq:did_model} without differentiating by social location yields mostly muted or null effects (reported in Appendix Table \ref{tbl:appendix_did_compare} and Appendix Figure \ref{fig:did_pooled}). As our introductory considerations suggest, however, this pooled invariance is an artifact of aggregation that hides underlying heterogeneity in the causal effect \citep{brand2013causal}. In essence, because aesthetic influence operates relationally via status congruence between ego and alter, pooling across socially dissimilar respondents washes out opposing directional adjustments. The substantive dynamics of social influence emerge when we examine models interacting experimental conditions with educational status.
+
+Instead, to test hypotheses of how social influence is moderated by respondents' structural social location (specifically, educational attainment), we extend Equation \ref{eq:did_model} to a fully moderated Difference-in-Differences specification:
+
+\begin{equation}
+\begin{split}
+\text{Taste}_{it} = {} & \beta_0 + \beta_{1} \text{Trial}_{it} + \sum_{k=2}^{K} \beta_{k} \text{Cond}_{ik} + \sum_{m=2}^{M} \gamma_m \text{Status}_{im} \\
+& + \sum_{k=2}^{K} \delta_k (\text{Trial}_{it} \times \text{Cond}_{ik}) + \sum_{m=2}^{M} \theta_m (\text{Trial}_{it} \times \text{Status}_{im}) \\
+& + \sum_{k=2}^{K} \sum_{m=2}^{M} \lambda_{km} (\text{Cond}_{ik} \times \text{Status}_{im}) \\
+& + \sum_{k=2}^{K} \sum_{m=2}^{M} \psi_{km} (\text{Trial}_{it} \times \text{Cond}_{ik} \times \text{Status}_{im}) + u_i + \epsilon_{it}
+\end{split}
+\label{eq:did_moderation_model}
+\end{equation}
+
+Where $\text{Status}_{im}$ represents indicators for respondent $i$'s structural social location across $M$ categories ($m = 1, \dots, M$, with $m = 1$ denoting the reference group). In this moderated framework, $\theta_m$ captures group-specific differences in counterfactual baseline exposure drift in the Control Condition ($\text{Trial}_{it} \times \text{Status}_{im}$), $\delta_k$ represents the DiD treatment effect for the reference status group, and $\psi_{km}$ represents the three-way interaction coefficient ($\text{Trial}_{it} \times \text{Cond}_{ik} \times \text{Status}_{im}$) testing whether the causal DiD treatment effect of condition $k$ diverges significantly across status groups. The status-specific causal DiD treatment effect for subgroup $m$ is given by the linear combination $\delta_{km} = \delta_k + \psi_{km}$.\footnote{By the Frisch-Waugh-Lovell theorem, estimating Equation \ref{eq:did_model} (or Equation \ref{eq:did_moderation_model}) via linear mixed models with individual random intercepts ($u_i$) is mathematically equivalent to regressing individual change scores ($\Delta \text{Taste}_i = \text{Taste}_{i2} - \text{Taste}_{i1}$) on the treatment and status interaction terms with the Control Condition as the omitted reference group:
+\begin{equation}
+\Delta \text{Taste}_i = \beta_{1} + \sum_{m=2}^{M} \theta_m \text{Status}_{im} + \sum_{k=2}^{K} \delta_k \text{Cond}_{ik} + \sum_{k=2}^{K} \sum_{m=2}^{M} \psi_{km} (\text{Cond}_{ik} \times \text{Status}_{im}) + \epsilon_i
+\end{equation}
+where the intercept and status main effects estimate the control exposure drift within each status group, and the interaction terms estimate the status-specific DiD treatment effects.}
+
+\section{Results}
+
+\subsection{Baseline Exposure Drift and Generalized Social Influence}
+We test whether learning that unknown others liked or disliked artwork shifts aggregate aesthetic evaluations via a generalized influence mechanism, using Inverse Probability Weighting (IPW) for the model. We estimate a repeated-measures linear mixed model on a subset of respondents assigned to the Control Condition ($N = 157$), the Generalized Like condition ($N = 152$), and the Generalized Dislike condition ($N = 148$). The total sample size for the model is $N = 457$ respondents, representing $914$ observations across trials.
+
+\begin{equation}
+\begin{split}
+\text{Taste}_{it} = {} & \beta_0 + \beta_1 \text{Trial}_{it} + \beta_2 \text{Like}_i + \beta_3 \text{Dislike}_i \\
+& + \delta_{\text{Like}} (\text{Trial}_{it} \times \text{Like}_i) + \delta_{\text{Dislike}} (\text{Trial}_{it} \times \text{Dislike}_i) + u_i + \epsilon_{it}
+\end{split}
+\label{eq:generalized_did_model}
+\end{equation}
+
+We use the Control Condition as the omitted reference group in Figure \ref{fig:did_baseline} to calculate net Difference-in-Differences treatment effects of generalized social influence, which we measure relative to the counterfactual exposure drift in that group.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/Figure_DiD_Baseline_Influence.png}
+    \caption{Difference-in-Differences Treatment Effects for Generalized Social Influence (Status-Free Primary Sample, $N = 457$). The figure displays net Difference-in-Differences treatment effects ($\delta_k$) relative to the no-information Control Condition exposure drift (dashed vertical line at zero), with 95\% confidence intervals. Colors denote statistical significance: red ($p < 0.05$) and grey ($p \ge 0.10$).}
+    \label{fig:did_baseline}
+\end{figure}
+
+The baseline model reveals two notable findings. First, consistent with \textit{Hypothesis 1 (Mere Exposure Effect)}, in the absence of external information about other people's evaluation of the painting (the Control Condition), simple repeated exposure generates a statistically significant upward tick in evaluation ($\beta_1 = +0.157, p < 0.01$), indicating that mere exposure alone produces positive drift across trials. Second, we find that the generalized social influence treatment displays a noticeable \textit{valence asymmetry} favoring negative evaluations. When respondents are informed that unknown others liked the painting, we observe a statistically significant increase in average ratings ($+0.202, p < 0.01$). However, compared to the counterfactual positive drift observed in the control group, this additional increment is not statistically different from mere exposure ($\delta_{\text{Like}} = +0.045, p = 0.57$). This means that \textit{Hypothesis 2a (Positive Evaluations)} is not supported, as generalized positive cues fail to significantly move ratings above and beyond the mere exposure effect.
+
+Learning that others disliked the painting, by contrast, completely overrides the mere exposure effect. The raw change is $-0.076$ ($p = 0.19$), small and statistically indistinguishable from zero on its own. But the relevant benchmark is the positive drift exhibited by the control group in the absence of any cue. Benchmarked against that counterfactual, generalized disliking produces a discernible suppressing effect, as the negative Difference-in-Differences suppression relative to the control baseline drift is $\delta_{\text{Dislike}} = -0.232, p = 0.004$, supporting \textit{Hypothesis 2b (Negative Evaluations)}, consistent with the idea of negativity bias \citep{rozin2001negativity-01e, baumeister2001bad-19b}. Figure~\ref{fig:did_baseline} shows the positive versus negative effect constrast, revealing a significant directional swing of nearly three-tenths of a point on the 7-point scale ($\Delta = +0.278, p < 0.001$) in the negative generalized feedback condition.
+
+While this status-free model provides evidence of both positive drift and valence asymmetry favoring other people's \textit{negative} evaluations as the strongest signal exerting a causal effect on aesthetic judgments, evaluating social influence solely at the aggregate level may conceal causal effect heterogeneity based on social location \citep{brand2013causal}.\footnote{As shown in the full pooled models in Appendix Table \ref{tbl:appendix_did_compare} and Appendix Figure \ref{fig:did_pooled}.} We therefore turn to our status-differentiated models to examine how social influence is conditioned by educational cultural capital (Section \ref{sec:edu_models}).
+
+\subsection{Status-Differentiated Social Influence}
+\label{sec:edu_models}
+Because our experimental treatment vignettes explicitly differentiated alter status using educational credentials and professional occupations as signals, we use respondents' own educational attainment as the index of respondents' own status position, since education is the main structural axis governing cultural capital, symbolic boundaries, and aesthetic judgment \citep{bennett2009culture-aef}.
+
+Because we have a relatively large analytic sample of $N = 1,981$ individuals and $3,962$ repeated observations, which provides strong statistical precision of our repeated-measures Difference-in-Differences design ($r = 0.899, \sigma_{\Delta} = 0.688$), we are able to disaggregate educational attainment into four groups to explore causal effect heterogeneity of each manipulation. The four groups are (1) High School or Less ($N = 468$), (2) Two-Year Associate Degree or Some College ($N = 655$), (3) Four-Year Bachelor's Degree ($N = 577$), and (4) Postgraduate or Advanced Degree ($N = 281$). For each group, we estimate Difference-in-Differences models using generalized multinomial Inverse Probability Weighting (IPW) to balance the groups across all pre-treatment covariates as described earlier.
+
+Figure \ref{fig:did_edu_4tiers} visualizes the net DiD treatment effects relative to the counterfactual exposure drift in the Control Condition within each group.\footnote{Full tabular regression estimates, standard errors, and sample sizes are reported in Appendix Table \ref{tbl:did_edu_4tiers}.} Evaluating our status-differentiated hypotheses using the DiD framework across these four institutionalized cultural capital categories reveals a monotonic gradient of causal heterogeneity. The simplest interpretation is that \textit{the overall sensitivity to negative evaluations from anonymous others is characteristic of the highly educated}; in essence, postgraduates ($\text{DiD} = -0.483, p = 0.002$) and, to a somewhat lesser degree, Bachelor's degree holders ($\text{DiD} = -0.348, p = 0.028$) tend to be particularly sensitive to information that others did not like the painting, even when these others are just an anonymous mass.\footnote{Before adopting this four-tier disaggregation, we first estimated education and subjective social class as separate, single-axis binary moderators on this same primary sample; education alone emerged as the more decisive structural fault line, while subjective class alone produced a comparatively diffuse pattern (Appendix Table \ref{tbl:did_edu_class_primary} and Appendix Figure \ref{fig:did_edu_class_separate}).}  
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/Figure_DiD_Edu_4Tiers.png}
+    \caption{Estimated Difference-in-Differences Treatment Effects Across Four Educational Groups (Multinomial IPW-Weighted, Age $\ge 25$ Primary Sample). Horizontal bars indicate point estimates with 95\% confidence intervals relative to the no-information Control Condition within each group (dashed line at zero). Colors denote statistical significance: red ($p < 0.05$), orange ($p < 0.10$), and grey ($p \ge 0.10$). Complete regression coefficients are reported in Appendix Table \ref{tbl:did_edu_4tiers}.}
+    \label{fig:did_edu_4tiers}
+\end{figure}
+
+This sensitivity to negative feedback among the highly educated, however, extends to status-differentiated information, supporting the negative version of the same-status alignment idea (\textit{Hypothesis 3}) for high-status respondents. Accordingly, when bachelor's degree holders learn that high-status people dislike the painting, they downgrade their evaluation of it ($\text{DiD} = -0.303, p = 0.02$), and postgraduates show a similarly significant downward suppression ($\text{DiD} = -0.251, p = 0.04$). Puzzlingly, the aversion of high-status respondents to negative feedback even extends to news that \textit{low-status} others dislike it, with people with a post-graduate degree decreasing their liking for the painting after hearing this news ($\text{DiD} = -0.351, p = 0.003$), a result not predicted by any theory.
+
+Apart from this isolated instance of negative same-status alignment, \textit{Hypothesis 3 (Same-Status Alignment)} receives little to no support in these data, especially for information about others' \textit{positive} aesthetic judgments (likes). Hypothesis 3 predicted that individuals would align their judgments with others sharing their educational status. However, high-status respondents with a Bachelor's degree show no positive alignment when informed that high-status people liked the artwork ($\text{DiD} = -0.052, p = 0.68$). However, among postgraduates, exposure to high-status likes is associated with a significant \textit{negative} shift ($\text{DiD} = -0.248, p = 0.04$), once again a result not predicted by any theory. At the other end of the spectrum, respondents with a high school education or less also fail to exhibit same-status alignment, displaying null shifts when told that low-status others liked the artwork ($\text{DiD} = +0.093, p = 0.47$) and marginally significant positive oppositional shifts when told that low-status others disliked it ($\text{DiD} = +0.261, p = 0.051$). Because same-status positive cues fail to increase appreciation across all groups, the data do not support Hypothesis 3.
+
+Similarly, we find little support for the Cultural Goodwill hypothesis (\textit{Hypothesis 4}) predicting that lower status individuals would defer to the aesthetic evaluations of presumed high-status others. Among respondents with a high school education or less, exposure to High-Status Likes results in $\text{DiD} = +0.040, p = 0.72$, whereas exposure to High-Status Dislikes results in $\text{DiD} = -0.109, p = 0.33$, neither of which is statistically significant. Instead, we find that lower-educated respondents exhibit selectively populist evaluative responsiveness rather than engaging in aesthetic deference, shifting their evaluations in a positive direction when informed that an anonymous majority liked the painting ($\text{DiD} = +0.324, p = 0.03$). Interestingly, when told that low-status others \emph{disliked} the painting, lower-educated respondents also tend to \emph{increase} their evaluation of the same object---a reactance effect against similar status others---although the estimate is just above the conventional threshold of statistical significance ($\text{DiD} = +0.261, p = 0.051$).
+
+Third, the Bourdieusian version of the Status-Based Distancing idea (\textit{Hypothesis 5}) is strongly supported and is the strongest evaluative tendency among high cultural capital individuals with respondents with a postgraduate degree evaluating the Whistler painting more than half a point lower on a 7-point scale when they learn that working-class others liked the painting, compared to the control baseline ($\text{DiD} = -0.539, p < 0.001$, Cohen's $d = 0.36$, standardized against the Trial 1 standard deviation of $1.50$). This is the single largest negative treatment effect in the entire study. Interestingly, postgraduates exhibit a statistically discernible upward drift in their evaluations of the artwork by $+0.378$ ($p < 0.001$) under conditions of mere exposure, but learning that lower-status others appreciate the artwork essentially reverses this tendency. Overall, these results provide evidence of Bourdieusian symbolic distinction and Simmelian taste abandonment operating at the upper end of the status scale.
+
+Finally, we find that the intermediate educational group (Two-Year Associate Degree or Some College, $N = 655$) shows complete inertia across all conditions ($p \ge 0.31$, with point estimates tightly bounded between $-0.102$ and $+0.130$).\footnote{A supplementary decomposition confirms that terminal Associate degree holders ($N = 196$) and non-degreed college attenders ($N = 459$) are equally likely to remain completely stable across trials (Appendix \ref{sec:appendix_regression_tables})}, indicating that college degree holding is the status threshold where sensitivity to the aesthetic judgments of lower status others begins. Bachelor degree holders adjust their evaluations downwards under the High-Status Dislike ($\text{DiD} = -0.303, p = 0.02$) and Generalized Dislike ($\text{DiD} = -0.348, p = 0.03$) conditions, with positive endorsements by others having no effect ($p \ge 0.62$).
+
+\section{Discussion}
+
+\subsection{Summary of Key Results}
+Overall, we find that exposure to the aesthetic evaluations of anonymous others shifts individual taste judgments. Nevertheless, this effect varies both across individual status characteristics and conditions. Importantly, our design is able to detect the natural drift in evaluations that is expected to happen simply from repeated exposure to the same stimulus (the mere exposure effect) from the social influence effect generated by exposure to information on anonymous others' evaluations of the same object. We use a difference-in-differences design with inverse probability weighting to estimate the social influence treatment effect net of the mere exposure drift, a benchmark that is absent in both observational and simple pre/post designs. Table \ref{tbl:hypotheses_summary} summarizes the main hypotheses evaluated in the study, their stated expectations, and the empirical results.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\caption{Summary of Hypotheses, Theoretical Expectations, and Empirical Verdicts}
+\label{tbl:hypotheses_summary}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Hypothesis / Mechanism} & \textbf{Theoretical Expectation} & \textbf{Empirical Verdict} \\
+\midrule
+\textit{Hypothesis 1: Mere Exposure Effect} & Upward drift in aesthetic evaluation across repeated trials in the absence of external social cues & Supported ($p < 0.01$) \\
+\addlinespace[3pt]
+\textit{Hypothesis 2a: Generalized Influence (Positive Evaluations)} & Endorsements from generalized others facilitate and enhance baseline exposure drift & Not Supported ($p \ge 0.10$) \\
+\addlinespace[3pt]
+\textit{Hypothesis 2b: Generalized Influence (Negative Evaluations)} & Disapproval from generalized others suppresses and blocks baseline exposure drift & Supported ($p < 0.05$) \\
+\addlinespace[3pt]
+\textit{Hypothesis 3: Same-Status Alignment} & Individuals align judgments with aggregate evaluations of others sharing their status (ingroup conformity) & Not Supported (no positive alignment) \\
+\addlinespace[3pt]
+\textit{Hypothesis 4: Cultural Goodwill} & Lower-status individuals align judgments with higher-status others (upward cultural deference) & Not Supported ($p \ge 0.20$) \\
+\addlinespace[3pt]
+\textit{Hypothesis 5: Status-Based Distancing} & Individuals distance judgments from outgroup evaluations (outgroup taste abandonment) & Supported ($p < 0.01$) \\
+
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\linewidth}
+\vspace{3pt}
+\footnotesize
+\textit{Note:} Empirical verdicts are based on Difference-in-Differences models estimated on the primary analytic sample (Age $\ge 25$, $N = 1,981$). Status-subgroup models incorporate Inverse Probability Weighting (IPW) on strictly exogenous baseline covariates: age, gender, race/ethnicity, and parental education. Full regression tables and coefficients are provided in the text and Appendix Tables \ref{tbl:did_edu_4tiers} and \ref{tbl:appendix_did_compare}.
+\end{minipage}
+\end{table}
+
+First, we confirm that repeated aesthetic evaluation produces an intrinsic positive exposure drift in the complete absence of external social cues (\textit{Hypothesis 1}). When individuals re-evaluate an artwork, familiarity alone autonomously boosts appreciation. This finding is methodologically and theoretically consequential, because aesthetic engagement is inherently dynamic, observational, and simple pre/post studies that fail to benchmark against a no-information control baseline risk misattributing natural familiarization to positive social influence \citep{cutting2003gustave}.
+
+Second, when examining feedback produced by the evaluations of anonymous non-specific others, we found strong evidence of a \textit{valence asymmetry} effect, in which exposure to the presumed negative views of others has a stronger effect than exposure to their positive preferences, reflecting the operation of a general negativity bias in aesthetic judgment \citep{rozin2001negativity-01e, baumeister2001bad-19b}. Overall, being told that a mass of anonymous others liked the painting failed to move the aesthetic needle beyond what would be expected given the baseline exposure drift (rejecting \textit{Hypothesis 2a}). Being told that anonymous others \emph{disliked} the painting however, overrides the default mere exposure positive drift, exerting a downward suppressing effect (supporting \textit{Hypothesis 2b}). These findings suggest that generalized social influence operates asymmetrically, with exposure to positive feedback largely validating but not enhancing standing aesthetic judgments. Exposure to negative feedback, on the other hand serves as a much stronger attention-grabbing signal, prompting evaluative revision to align with the more negative judgment.
+
+Third, our status-stratified models show that aesthetic boundaries are maintained not via positive emulation, but via defensive, reactive boundary policing by high-status individuals \citep{goldberg2016what-4e3}. We find empirical support for neither imitation within one's own stratum (\textit{Hypothesis 3}) nor aspirational deference toward elite taste (\textit{Hypothesis 4}) once baseline drift is accounted for; lower-educated individuals remain entirely indifferent to both same-status and elite endorsements. Instead, the primary status-driven dynamic is status-based distancing (\textit{Hypothesis 5}), with highly educated people ---specifically those with postgraduate credentials---devaluing an artwork when they learn that working-class others appreciated it. Symbolic distinction operates not by proactively cultivating same-status solidarities, but by revising taste judgments downward in the face of lower-status approval.
+
+\subsection{Limitations and Suggestions for Future Work}
+
+A related methodological concern is whether any observed evaluative shifts across trials reflect experimental demand effects or reactivity to the subjective similarity probes administered after the feedback vignette. We have already noted that the procedural safeguards detailed in Section \ref{sec:methods} mitigate against this possibility, but in addition, the empirical distribution of evaluative shifts across conditions is not consistent with this hypothesis either. An experimental demand effect would predict widespread movement toward external consensus or unthinking deference to the presumed tastes of high-status others. Instead, we observe that nearly three-quarters of respondents (74\%) show complete evaluative stability between trials, and lower-educated respondents displayed no upward deference toward elite consensus. High-status respondents, most notably, actively diverged from the presumed tastes of low-status others. Overall, the observed pattern of selective inertia, unresponsiveness to elite endorsement, and reactive distancing is inconsistent with the idea of generic compliance to perceived researcher expectations.
+
+Cultural goods vary along the dimensions of formal codification, institutional legitimacy, and interpretive openness, yet the extent to which interpretive room influences social judgment remains an open question. We used James McNeill Whistler's \textit{Nocturne: Blue and Gold -- Old Battersea Bridge} as the single cultural object for our experiment because its liminal position between representational landscape and early modernist abstraction---a tension that historically provoked the 1878 Whistler--Ruskin libel trial---affords evaluative variance and interpretive room. Whereas prior socialization and cultural authority may insulate judgments from social influence in canonical genres like classical music \citep{childress2012cultural-0cc, wohl2015community-2d2}, individuals in emergent, commercial, or avant-garde fields may be more susceptible to cues and status signals. Future research using multi-stimulus factorial designs---figurative and abstract art, popular and art-house film, and commercial and independent music---would identify the conditions under which aesthetic ambiguity moderates susceptibility to social influence.
+
+Another thing to note is that typically individuals are embedded in dense networks and are exposed simultaneously to influence from multiple individuals, cultural arbiters, and algorithmic recommendation engines, as cultural influence in everyday life operates through dynamic, multidirectional interaction within evolving social networks. The use of fixed, exogenous consensus eliminates the classical reflection problem inherent in observational network studies \citep{centola2011experimental-93e, aral2009distinguishing-3c0, shalizi2011homophily-aab}. Because this experimental design uses unidirectional exposure to aggregate descriptive feedback regarding the opinions of prior respondents, providing fixed, exogenous consensus allows for the identification of causal directionality. Structural features of networked environments---specifically network density, clustering, and tie strength---amplify informational cascades or sustain localized pockets of subcultural resistance \citep{mark2003culture-ed5, lewis2018conversion-9be}. Integrating survey-experimental control into interactive online laboratory platforms represents a promising frontier for capturing the real-time co-evolution of collective aesthetic consensus and symbolic boundaries.
+
+A final thing to note is that while assignment to the status of presumed others who evaluated the painting is random, the respondent's own status is not randomized and as such remains observational. Inverse Probability Weighting on strictly exogenous pre-treatment characteristics (age, gender, race/ethnicity, and parental education) helps ameliorate this issue, making educational groups comparable on observed background characteristics while keeping post-treatment outcomes such as income out of the adjustment set \citep{brand2013causal}. Nevertheless, the IPW approach still cannot rule out selection into different educational groups based on unobservables, which remains a possible source of confounding. People who attain postgraduate education may differ in underlying dispositions (cognitive reflection styles, general tendencies toward non-conformity) correlated with both education and the tendency to distance oneself from the aesthetic evaluations of others. The cleanest extension of the present work that addresses this limitation would couple informational treatments with situational status induction, experimentally manipulating temporary hierarchies or priming status insecurity to see whether status-contingent evaluative responses can be activated in situ \citep{correll2007getting}.
+
+\subsection{Implications}
+
+For decades, Pierre Bourdieu's \textit{Distinction} \citep{bourdieu1984} has served as the baseline paradigm for the sociology of taste, positing a dual vertical dynamic, with dominant classes cultivating exclusive aesthetic dispositions to mark status distinction, and dominated classes presumably exhibiting ``cultural goodwill''---an aspirational deference toward legitimate culture that reinforces their subordination to established cultural hierarchies \citep{jæger2024from-a4b}. Our experimental findings make us rethink some core aspects of this model. First, we find no empirical evidence of upward cultural goodwill, with lower-educated and working-class respondents remaining indifferent to high-status consensus, exhibiting neither upward deference nor aspirational emulation, even though previous work shows that in terms of \textit{knowledge} cultural hierarchies seem to be consensually shared across status lines \citep{jæger2023what-0c6}. 
+
+Second, our results show that status distinction operates not as within-class affiliative coordination, but mainly as elite \textit{reactive defense}. Highly educated individuals, specifically those with postgraduate credentials, devalue cultural goods once informed that working-class others appreciate them. This status-based distancing shows that high-status individuals are induced to engage in symbolic boundary work whereby aesthetic evaluation becomes partially contingent on who else consumes it \citep{simmel1957, berger2008}. 
+
+Third, across social and cognitive domains, negative events and information consistently exhibit greater potency, cognitive salience, and behavioral impact than positive counter\-parts---a dynamic famously encapsulated in the principle that ``bad is stronger than good'' \citep{baumeister2001bad-19b, rozin2001negativity-01e}. In the context of aesthetic evaluation, repeated exposure to an artwork produces perceptual fluency, which generates an unreflective, intuitive appreciation (the mere exposure effect) \citep{zajonc1968attitudinal, reber1998effects-efe, cutting2003gustave}. Positive endorsements from others simply reinforce this default trajectory, providing redundant confirmation that yields no significant extra evaluative boost beyond familiarization. 
+
+Individuals experience negative signals as an alarm regarding the social and symbolic risks of aesthetic incompetence or outgroup affiliation. Because this cognitive asymmetry \citep{cerulo2010mining-1c1} shapes how we form status distinctions, symbolic boundaries are more reliably organized around shared distastes than shared positive preferences \citep{bourdieu1984, bryson1996, lizardo2016cultural-aaa}. We find that when respondents perceive that others dislike an artwork, they experience interrupted fluency and reassess that object, consistent with the view that negative signals possess an asymmetric influence on appreciation.
+
+Taken together, these results offer suggestive but far from final answers to the question we began with. Others' evaluations causally shape our aesthetic judgments, but not symmetrically and not indiscriminately. Taste judgments are moved less by what others like than by what they dislike, remain largely immune to high-status persuasion, and are actively defended when lower-status others claim affinity with the same cultural goods. Aesthetic judgment, on this account, is less a settled property of individuals than an ongoing relational phenomenon---continuously calibrated, defended, and revised in response to information about the tastes of others.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\newpage
+\appendix
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\setcounter{figure}{0}
+
+\section{Statistical Power and Minimum Detectable Effect (MDE) Analysis}
+\label{sec:appendix_power_mde}
+
+\aiflag{To rigorously evaluate the study's statistical precision and empirical detection boundaries, we conducted an ex-post Minimum Detectable Effect (MDE) analysis \citep{bloom1995minimum}. Methodological scholarship has established that retrospective or ``post-hoc'' power calculations based on observed effect sizes and sample estimates are flawed and uninformative, functioning merely as a tautological transformation of the observed $p$-value \citep{gelman2014beyond, hoenig2001abuse}. By contrast, an ex-post MDE analysis answers a principled design question: given the achieved cell sample sizes and the empirical variance structure of the repeated-measures data, what is the smallest true population effect size that the research design was adequately powered (at 80\% or 90\% power, two-tailed $\alpha = 0.05$) to detect?}
+
+\aiflag{In a repeated-measures Difference-in-Differences (DiD) framework where each respondent $i$ provides an initial pre-treatment aesthetic rating ($Y_{i1}$) and a post-treatment evaluation ($Y_{i2}$) on a 7-point Likert scale, the standard error of the change score $\Delta Y_i = Y_{i2} - Y_{i1}$ depends directly on the test-retest correlation $\rho$ between trials:}
+\begin{equation}
+\sigma_{\Delta} = \sqrt{\sigma_1^2 + \sigma_2^2 - 2 \rho \sigma_1 \sigma_2}
+\end{equation}
+\aiflag{When the test-retest correlation is high, within-subject differencing cancels out stable individual evaluative variance, yielding a change-score standard deviation substantially smaller than the cross-sectional baseline standard deviation ($\sigma_{\Delta} \ll \sigma_1$). In our primary analytic sample, aesthetic judgments are highly stable across repeated trials ($r = 0.8993$, with $\sigma_1 = 1.504$ and $\sigma_2 = 1.554$), yielding a change-score standard deviation of $\sigma_{\Delta} = 0.688$. This within-subject autocorrelation reduces the standard error of treatment comparisons by more than 50\% relative to an independent post-test design without pre-treatment baselines.}
+
+\aiflag{For a two-sample Difference-in-Differences comparison between a treatment condition of size $N_T$ and the no-information Control Condition of size $N_C$, the standard error is:}
+\begin{equation}
+SE_{\text{DiD}} = \sigma_{\Delta} \sqrt{\frac{1}{N_T} + \frac{1}{N_C}}
+\end{equation}
+\aiflag{The Minimum Detectable Effect at significance level $\alpha$ (two-tailed) and statistical power $1 - \beta$ is calculated as:}
+\begin{equation}
+\text{MDE}_{\text{raw}} = (z_{1 - \alpha/2} + z_{1 - \beta}) \times SE_{\text{DiD}}
+\end{equation}
+\aiflag{where $z_{0.975} = 1.960$ for $\alpha = 0.05$, $z_{0.80} = 0.842$ for 80\% power (multiplier $= 2.802$), and $z_{0.90} = 1.282$ for 90\% power (multiplier $= 3.242$). To facilitate comparison across studies, effect sizes are expressed both in raw 7-point Likert scale units ($\text{MDE}_{\text{raw}}$) and as standardized effect sizes relative to baseline variance, Cohen's $d = \text{MDE}_{\text{raw}} / \sigma_1$ \citep{cohen1988statistical}.}
+
+\aiflag{Table \ref{tbl:mde_analysis} presents the complete MDE calculations across all experimental conditions, and Figure \ref{fig:mde_curves} visualizes the theoretical precision curves alongside the empirical thresholds achieved in this study.}
+
+\input{tables/table_mde_summary.tex}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/Figure_MDE_Power_Curves.png}
+    \caption{Minimum Detectable Effect (MDE) Power Analysis. Panel A displays theoretical MDE curves (Cohen's $d$) at 80\% power ($\alpha = 0.05$) across cell sample sizes, illustrating the precision advantage of repeated-measures DiD across varying levels of test-retest autocorrelation ($r$). Panel B displays the empirical MDE thresholds achieved in this study across within-subject drift, pooled DiD models, and subgroup comparisons within educational tiers.}
+    \label{fig:mde_curves}
+\end{figure}
+
+\aiflag{The MDE analysis yields three primary methodological takeaways. First, for repeated-measures exposure drift (Panel A of Table \ref{tbl:mde_analysis}), the primary analytic sample ($N = 1,981$) possessed high statistical power, capable of detecting shifts as small as Cohen's $d \ge 0.029$ (0.043 scale points). Even within the no-information Control Condition ($N_C = 157$), the design was powered at 80\% to detect a drift of $d \ge 0.102$ (0.154 scale points). This baseline precision enabled us to reliably identify the empirical $+0.140$ exposure drift in the Control Condition ($t = 3.43, p < 0.001$), confirming that the upward drift was not an artifact of random noise.}
+
+We find that the pooled Difference-in-Differences models, when compared against the no-information Control Condition in Panel B of Table \ref{tbl:mde_analysis}, possess 80\% power to detect small treatment effects. Because the detectable effect size thresholds are $d \ge 0.117$ (0.176 points) for pooled high-status conditions, $d \ge 0.130$ (0.196 points) for single-status cue conditions, and $d \ge 0.146$ (0.220 points) for taste-only conditions, all three pooled thresholds fall below Cohen's standard threshold for a small effect size of $d = 0.20$. These pooled models are well-equipped to detect subtle social influence cues, as the mean $N_T \approx 505$, $N_T \approx 254$, and $N_T = 150$ per condition provide sufficient precision.
+
+\aiflag{Third, for the four-tier educational disaggregation that carries our principal heterogeneity results (Section \ref{sec:edu_models}), Panel C of Table \ref{tbl:mde_analysis} reports detection thresholds for the within-tier Difference-in-Differences contrasts, which compare each tier-by-condition cell against that tier's own control cell ($N_C$ between 24 and 48). Because these cells are substantially smaller than the pooled conditions, the 80\% power thresholds rise to approximately $d \ge 0.23$ (0.35--0.36 points) in the two middle tiers---Associate/Some College ($N_C = 48$) and Bachelor's Degree ($N_C = 47$)---$d \ge 0.27$ (0.41 points) for High School or Less ($N_C = 38$), and $d \ge 0.33$ (0.49 points) for postgraduates ($N_C = 24$), the smallest tier in the design. These are conservative single-cell benchmarks: the pooled weighted regressions in Section \ref{sec:edu_models} borrow strength across cells and can resolve somewhat smaller effects (as with the postgraduate High-Status Like contrast of $-0.248$). Nevertheless, the thresholds make clear that reliable detection within tiers generally required effects of roughly a quarter-point or more---consistent with the pattern of statistically significant tier-specific effects, which fall almost entirely in that range or above---while smaller evaluative adjustments within the smallest cells, particularly in the postgraduate tier, should be interpreted with corresponding caution. (Panel D of Table \ref{tbl:mde_analysis} provides supplementary reference benchmarks for four-quadrant status-consistency contrasts.)}
+
+We consolidate the Economic Specialist and Cultural Specialist conditions into a single High-Status condition because formal linear hypothesis tests on Trial 1-to-Trial 2 change scores show that responses to these conditions are statistically indistinguishable for positive cues ($F = 0.35, p = 0.55$ in the pooled sample; $F = 1.11, p = 0.29$ among college graduates) and for negative cues ($F = 0.07, p = 0.80$ in the pooled sample; $F = 0.06, p = 0.80$ among college graduates). Retaining the distinction between these conditions would expand the crossed status-by-condition design from 24 to 36 cells, which would result in treatment cells as small as $N = 15$ and control cells as small as $N = 21$. Expanding the design to 36 cells would push the Minimum Detectable Effect in the smallest cells to approximately Cohen's $d = 0.43$. The pooled High-Status conditions contain approximately $N = 505$ respondents per condition in the primary sample and $N = 575$ in the full sample.
+
+\section{Survey Vignettes and Treatment Prompts}
+\label{sec:appendix_vignettes}
+Below we transcribe the verbatim wording, instructions, question stems, and response options of the survey instrument administered in the 2012 study, based on the original Qualtrics protocol.
+
+\subsection*{1. Baseline Measurement (Trial 1)}
+Respondents were presented with the high-resolution image of James McNeill Whistler's \textit{Nocturne: Blue and Gold -- Old Battersea Bridge} (1872) accompanied by the following verbatim introductory instrucuestion prompt:
+\begin{quote}
+\textbf{Screen Text / Instruction:} \\
+\textit{``Please look at this painting for a few seconds.''} \\[4pt]
+\textbf{Question Prompt:} \\
+\textit{``Give us your first impression of this painting -- how much do you like it?''}
+\end{quote}
+Responses were recorded using the following 8 single-choice options:
+\begin{itemize}
+    \item 1 = I like it very much
+    \item 2 = I like it
+    \item 3 = I like it just a little
+    \item 4 = I neither like it nor dislike it
+    \item 5 = I dislike it just a little
+    \item 6 = I dislike it
+    \item 7 = I dislike it very much
+    \item 8 = I can't see the image
+\end{itemize}
+Items were reverse-coded during data processing (1 = ``dislike very much'', 4 = ``neither like nor dislike'', 7 = ``like very much'') so that higher numerical values indicate greater aesthetic affinity.
+
+\subsection*{2. Experimental Treatment Vignettes}
+Following their initial evaluation, respondents in the experimental conditions were exposed to feedback regarding the evaluations of others. Notably, the prompt did \textit{not} describe the evaluating group relative to the participant; instead, it presented absolute descriptive characteristics of the alter group, letting social proximity or distance emerge relationally from the participant's own social location.
+
+\paragraph{A. Status-Differentiated Conditions (Class \& Taste):}
+Respondents assigned to conditions crossing status and valence read:
+\begin{quote}
+\textit{``Thank you for your response. Our survey so far indicates that the group of people most likely to say that they [LIKE / DISLIKE] the painting you saw have completed\dots''}
+\end{quote}
+where the alter characteristics varied by experimental condition:
+\begin{itemize}
+    \item \textbf{Low-Status Others (LCC):} \textit{``\dots high school but did not go to college, and work in a food service job.''}
+    \item \textbf{High-Status Economic Specialists (ES):} \textit{``\dots a Bachelor's degree in Business but no additional degrees, and work at a financial investment firm.''}
+    \item \textbf{High-Status Cultural Specialists (CS):} \textit{``\dots several advanced degrees including a PhD, and work at a college or university.''}
+\end{itemize}
+
+Immediately following the vignette, respondents answered a subjective similarity probe:
+\begin{quote}
+\textit{``Given only what you know about this group's education, occupation, and opinion about the painting, how similar do you think you are to the people in this group?''}
+\end{quote}
+with response options: \textit{Very similar}, \textit{Somewhat similar}, \textit{Just a little similar}, \textit{Not very similar}, or \textit{Not at all similar}.
+
+\paragraph{B. Undifferentiated Taste-Only Conditions (Control 2):}
+Respondents in the Taste-Only conditions were told:
+\begin{quote}
+\textit{``Thank you for your response. Other people who have taken this survey recently have said that they [LIKE / DISLIKE] the painting you saw.''} \\[4pt]
+\textit{``Given only what you know about these people's opinion about the painting, how similar do you think you are to them?''}
+\end{quote}
+with the identical 5-point similarity response options.
+
+\paragraph{C. No-Information Control Condition (No Alter):}
+Respondents assigned to the pure Control Condition received no feedback screen, evaluation valence, or information about others whatsoever, proceeding directly from Trial 1 to the intervening survey block.
+
+\subsection*{3. Alter Attribution Probe (Survey Page 6, Treatment Respondents Only)}
+Immediately after the similarity question, respondents in the status-differentiated conditions completed an attribution check:
+\begin{quote}
+\textit{``In the last question, when you thought about how similar you are to the people in this group, which factor was most influential?''}
+\end{quote}
+with response options:
+\begin{itemize}
+    \item Their education and/or occupation
+    \item Their opinion about the painting
+    \item A combination of both
+\end{itemize}
+
+\subsection*{4. Intervening Survey Battery (Cognitive Buffer, Survey Pages 7--15)}
+Between Trial 1 and Trial 2, all respondents completed substantive survey modules lasting 15 to 20 minutes, comprising full educational history (highest degree attained and college major field), intergenerational educational capital (parental bachelor's degree attainment), employment status, detailed 22-category Standard Occupational Classification (SOC), annual personal pre-tax income (23 income brackets), subjective social class self-identification (Lower class, Working class, Middle class, Upper class), and an extensive musical taste battery assessing liking, listening frequency, favorite genre, and perceived audience demographic stereotypes across 20 distinct musical genres.
+
+\subsection*{5. Post-Treatment Measurement (Trial 2, Survey Page 16)}
+Following the intervening modules, respondents were re-shown the identical artwork and asked:
+\begin{quote}
+\textbf{Screen Text / Instruction:} \\
+\textit{``Please look at this painting for a few seconds again.''} \\[4pt]
+\textbf{Question Prompt:} \\
+\textit{``Give us your final impression of this painting -- how much do you like it?''}
+\end{quote}
+recorded using the identical 8 single-choice options (from 1 = ``I like it very much'' to 7 = ``I dislike it very much'', plus ``I can't see the image''), reverse-coded on the same 1--7 scale.
+
+\section{Full Regression Tables for Moderated DiD Models}
+\label{sec:appendix_regression_tables}
+Tables \ref{tbl:did_edu_4tiers} and \ref{tbl:did_status_quadrants} report the full set of Difference-in-Differences regression coefficients, standard errors, and sample sizes for the moderated models in the primary analytic sample (Age $\ge 25$, $N = 1,981$), corresponding to the four-group education analysis (Figure \ref{fig:did_edu_4tiers} in Section \ref{sec:edu_models}) and the four-quadrant status consistency specification.
+
+\input{tables/table_did_edu_4tiers.tex}
+
+\input{tables/table_did_status_quadrants.tex}
+
+\aiflag{Table \ref{tbl:did_edu_class_primary} and Figure \ref{fig:did_edu_class_separate} report a complementary specification for the primary analytic sample (Age $\ge 25$, $N = 1{,}981$) in which educational attainment and subjective social class are each entered \textit{alone} (rather than crossed into the four-tier or four-quadrant typologies). Panel A of Table \ref{tbl:did_edu_class_primary} moderates the Difference-in-Differences treatment contrasts by a simple binary indicator of educational attainment (No College Degree vs.\ College Degree or Higher), and Panel B moderates the same contrasts by subjective social class identification alone (Working Class vs.\ Middle Class). Consistent with the four-tier educational disaggregation reported in Section \ref{sec:edu_models}, college-educated respondents in the primary sample show significant negative suppression under Generalized Dislike ($\text{DiD} = -0.368, p < 0.01$) and High-Status Dislike ($\text{DiD} = -0.299, p < 0.01$), while respondents without a college degree show no significant response to any treatment condition. Subjective social class identification alone yields a comparatively diffuse pattern: Working Class respondents show a significant negative shift only under Generalized Dislike ($\text{DiD} = -0.260, p = 0.01$), while Middle Class respondents show scattered, weaker suppression under High-Status Dislike ($\text{DiD} = -0.214, p = 0.02$) and Low-Status Like ($\text{DiD} = -0.199, p = 0.05$). This confirms that educational attainment, rather than subjective class identification, is the more decisive single-axis moderator of social influence, which motivated our decision to foreground the four-tier educational model (Figure \ref{fig:did_edu_4tiers}) in the main text.}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/Figure_DiD_Edu_Class_Separate.png}
+    \caption{Difference-in-Differences Treatment Effects Moderated Separately by Educational Attainment Alone (Panel A) and Subjective Social Class Alone (Panel B), Primary Sample (Age $\ge 25$, $N = 1{,}981$, Targeted Binary IPW). Horizontal bars indicate point estimates with 95\% confidence intervals relative to the no-information Control Condition within each group (dashed line at zero). Colors denote statistical significance: red ($p < 0.05$), orange ($p < 0.10$), and grey ($p \ge 0.10$). Full regression estimates are reported in Table \ref{tbl:did_edu_class_primary}.}
+    \label{fig:did_edu_class_separate}
+\end{figure}
+
+\input{tables/table_did_edu_class_primary.tex}
+
+\aiflag{As a supplementary check on the internal homogeneity of the intermediate educational tier, we compared trial-to-trial evaluative stability within the Two-Year Associate Degree or Some College group. Terminal Associate degree holders ($N = 196$) and non-degreed college attenders ($N = 459$) exhibit statistically indistinguishable rates of complete evaluative stability ($70.4\%$ vs.\ $73.0\%$; $\chi^2 = 0.34, p = 0.56$). The evaluative inertia of this intermediate tier is therefore not an artifact of pooling terminal degree holders with non-degreed attenders.}
+
+\section{Comparison of Unweighted and IPW-Weighted DiD Models}
+\label{sec:appendix_ipw_compare}
+Table \ref{tbl:appendix_did_compare} reports the side-by-side comparison between the primary unweighted DiD model and the IPW-weighted model balancing baseline age, gender, race/ethnicity, and parental education across the primary analytic sample (Age $\ge 25$). Both specifications produce similar point estimates and identical substantive conclusions regarding valence asymmetry and exposure drift suppression; the one visible difference is that the marginal Low-Status Like contrast ($p < 0.10$ unweighted) attenuates toward zero once observations are IPW-weighted.
+
+\input{tables/table_did_pooled_compare.tex}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/Figure_DiD_Pooled.png}
+    \caption{Difference-in-Differences Treatment Effects in the Primary Sample (Age $\ge 25$, Unweighted Linear Mixed Model). Horizontal bars denote point estimates with 95\% confidence intervals relative to the no-information Control Condition (dashed line at zero). Colors indicate statistical significance: red ($p < 0.05$), orange ($p < 0.10$), and grey ($p \ge 0.10$).}
+    \label{fig:did_pooled}
+\end{figure}
+
+\section{Robustness Check: Unrestricted Full Sample (N = 2,253) Estimates}
+\label{sec:appendix_full_sample}
+In this appendix, we report the complete estimation results obtained when including the entire survey population without age restrictions ($N = 2,253$ respondents providing complete pre- and post-treatment evaluations, of whom $2,252$ are complete on all baseline covariates used by the models, including the 18--24 cohort; $4,504$ repeated observations across trials). As shown below, all substantive conclusions, directional signs, and empirical hypothesis verdicts are invariant to the inclusion of younger respondents who may not yet have completed college.
+
+\aiflag{Table \ref{tbl:full_sample_descriptives} reproduces the demographic distribution of the full unrestricted sample ($N = 2,275$). Tables \ref{tbl:did_edu_class_full} and \ref{tbl:did_status_quadrants_full} report the full sample estimates for the stepwise models (moderated separately by education and subjective class) and the four-quadrant status consistency matrix, respectively.}
+
+\begin{table}[ht!]
+\centering
+\small
+\caption{Demographic Characteristics of Full Unrestricted Sample ($N = 2,275$)}
+\label{tbl:full_sample_descriptives}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Demographic Variable & Sample $N$ & Sample \% & U.S. Pop \% & Treatment & Control & Taste Only \\
+\midrule
+\textbf{Gender} & & & & & & \\
+\quad Women & 1,184 & 52.0\% & 51.5\% & 51.7\% & 52.2\% & 53.9\% \\
+\quad Men & 1,090 & 47.9\% & 48.5\% & 48.3\% & 47.8\% & 46.1\% \\
+\addlinespace[3pt]
+\textbf{Race / Ethnicity} & & & & & & \\
+\quad White & 1,463 & 64.3\% & 65.1\% & 64.7\% & 63.2\% & 63.1\% \\
+\quad Hispanic / Latino & 365 & 16.0\% & 15.8\% & 16.2\% & 14.8\% & 15.9\% \\
+\quad Black / African American & 279 & 12.3\% & 12.3\% & 12.1\% & 13.7\% & 12.1\% \\
+\quad Asian / Pacific Islander & 103 & 4.5\% & 4.5\% & 4.4\% & 5.5\% & 4.6\% \\
+\quad Other / Multiracial & 64 & 2.8\% & 2.3\% & 2.5\% & 2.7\% & 4.3\% \\
+\addlinespace[3pt]
+\textbf{Age Group} & & & & & & \\
+\quad 18--24 & 272 & 12.0\% & 13.1\% & 11.9\% & 11.0\% & 12.7\% \\
+\quad 25--34 & 410 & 18.0\% & 17.5\% & 18.2\% & 16.5\% & 17.9\% \\
+\quad 35--44 & 402 & 17.7\% & 17.5\% & 17.9\% & 13.7\% & 18.7\% \\
+\quad 45--54 & 441 & 19.4\% & 19.2\% & 19.4\% & 20.9\% & 18.4\% \\
+\quad 55--64 & 372 & 16.4\% & 15.6\% & 16.5\% & 15.4\% & 16.1\% \\
+\quad 65+ & 377 & 16.6\% & 17.2\% & 16.0\% & 22.5\% & 16.1\% \\
+\addlinespace[3pt]
+\textbf{Geographic Region} & & & & & & \\
+\quad Northeast & 417 & 18.3\% & 17.9\% & 18.8\% & 16.5\% & 17.0\% \\
+\quad South & 816 & 35.9\% & 37.2\% & 36.6\% & 39.6\% & 30.5\% \\
+\quad Midwest & 505 & 22.2\% & 21.6\% & 21.3\% & 26.4\% & 24.8\% \\
+\quad West & 536 & 23.6\% & 23.3\% & 23.4\% & 17.6\% & 27.7\% \\
+\addlinespace[3pt]
+\textbf{Education (Oversampled)} & & & & & & \\
+\quad Less than High School & 89 & 3.9\% & 13.3\% & 3.8\% & 3.3\% & 4.6\% \\
+\quad High School Diploma & 474 & 20.8\% & 30.4\% & 20.3\% & 23.6\% & 21.9\% \\
+\quad Some College / AA & 791 & 34.8\% & 28.5\% & 36.0\% & 31.3\% & 30.5\% \\
+\quad Bachelor's Degree & 625 & 27.5\% & 18.1\% & 27.3\% & 27.5\% & 28.5\% \\
+\quad Graduate / Professional & 296 & 13.0\% & 9.6\% & 12.6\% & 14.3\% & 14.4\% \\
+\midrule
+\textbf{Total $N$} & \textbf{2,275} & \textbf{100.0\%} & & \textbf{1,746} & \textbf{182} & \textbf{347} \\
+\bottomrule
+\end{tabular*}
+\begin{minipage}{\linewidth}
+\vspace{4pt}
+\footnotesize
+\textit{Note:} U.S. population benchmarks are drawn from the 2010/2012 U.S. Census Bureau Current Population Survey (CPS). One respondent in the full sample did not report gender.
+\end{minipage}
+\end{table}
+
+\input{tables/table_did_edu_class_separate.tex}
+
+\input{tables/table_did_status_quadrants_full.tex}
+
+\end{document}
